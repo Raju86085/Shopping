@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - ShopEase{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="{% url 'shop:product_list' %}">Home</a> /
+  <a href="{% url 'shop:product_list_by_category' product.category.slug %}">{{ product.category.name }}</a> /
+  <span>{{ product.name }}</span>
+</nav>
+
+<div class="product-detail">
+  <div class="product-image">
+    {% if product.on_sale %}<span class="badge-sale large">-{{ product.discount_pct }}%</span>{% endif %}
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    {% else %}
+      {% load static %}
+      {% with fallback_image='images/products/'|add:product.slug|add:'.svg' %}
+        <img src="{% static fallback_image %}" alt="{{ product.name }}">
+      {% endwith %}
+    {% endif %}
+  </div>
+  <div class="product-info">
+    <p class="category">{{ product.category.name }}</p>
+    <h1>{{ product.name }}</h1>
+    {% if product.rating %}<div class="rating">{% for _ in "12345" %}{% if forloop.counter <= product.rating %}★{% else %}☆{% endif %}{% endfor %} <small>({{ product.rating }} / 5)</small></div>{% endif %}
+
+    <p class="price-lg">
+      {% if product.on_sale %}
+        <span class="old-price">${{ product.price }}</span>
+        <span class="new-price">${{ product.sale_price }}</span>
+      {% else %}
+        ${{ product.price }}
+      {% endif %}
+    </p>
+
+    <p class="desc">{{ product.description|linebreaks }}</p>
+    <p class="stock {% if not product.stock %}out{% endif %}">
+      {% if product.stock %}✓ In stock ({{ product.stock }} available){% else %}✗ Out of stock{% endif %}
+    </p>
+
+    <form method="post" action="{% url 'shop:cart_add' product.id %}" class="add-to-cart">
+      {% csrf_token %}
+      <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+      <button type="submit" class="btn btn-primary" {% if not product.stock %}disabled{% endif %}>🛒 Add to cart</button>
+    </form>
+    <a href="{% url 'shop:product_list' %}" class="back-link">← Back to products</a>
+  </div>
+</div>
+
+{% if related %}
+<section class="related-section">
+  <h2>You may also like</h2>
+  <div class="product-grid">
+    {% for p in related %}{% include "shop/_product_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+Hi {{ order.customer_name }},
+
+Thanks for your order at ShopEase! Here are the details:
+
+Order #{{ order.id }}
+Placed: {{ order.created_at|date:"F j, Y H:i" }}
+
+Items:
+{% for item in items %}- {{ item.product.name }} x {{ item.quantity }} @ ${{ item.price }} = ${{ item.subtotal }}
+{% endfor %}
+Total: ${{ order.total }}
+
+Shipping address:
+{{ order.address }}
+
+We'll send another email when your order ships.
+
+— The ShopEase Team

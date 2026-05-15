@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ShopEase{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{% url 'shop:product_list' %}" class="logo">Shop<span>Ease</span></a>
+
+      <form method="get" action="{% url 'shop:product_list' %}" class="search-form">
+        <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}">
+        <button type="submit" aria-label="Search">🔍</button>
+      </form>
+
+      <nav class="nav">
+        <a href="{% url 'shop:product_list' %}">Shop</a>
+        <a href="{% url 'shop:cart_detail' %}" class="cart-link">
+          🛒 Cart <span class="badge">{{ cart|length }}</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="container messages">
+      {% for m in messages %}<div class="alert alert-{{ m.tags }}">{{ m }}</div>{% endfor %}
+    </div>
+  {% endif %}
+
+  <main class="container main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>ShopEase</h4>
+        <p>Your one-stop online shop for quality products.</p>
+      </div>
+      <div>
+        <h4>Customer</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Shipping</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <p>📘 📷 🐦 📺</p>
+      </div>
+    </div>
+    <p class="copy">&copy; {% now "Y" %} ShopEase. Built with Django.</p>
+  </footer>
+</body>
+</html>

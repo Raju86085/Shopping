@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Your Cart - ShopEase{% endblock %}
+
+{% block content %}
+<h1>🛒 Your Cart</h1>
+
+{% if cart|length %}
+<div class="cart-wrapper">
+<table class="cart-table">
+  <thead>
+    <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for item in cart %}
+      <tr>
+        <td>
+          <a href="{% url 'shop:product_detail' item.product.slug %}">{{ item.product.name }}</a>
+        </td>
+        <td>${{ item.price }}</td>
+        <td>
+          <form method="post" action="{% url 'shop:cart_update' item.product.id %}" class="qty-form">
+            {% csrf_token %}
+            <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}">
+            <button type="submit" class="btn btn-sm">Update</button>
+          </form>
+        </td>
+        <td>${{ item.subtotal }}</td>
+        <td>
+          <a href="{% url 'shop:cart_remove' item.product.id %}" class="btn btn-danger btn-sm">✕</a>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr><td colspan="3"><strong>Total</strong></td><td colspan="2"><strong class="total-amount">${{ cart.total }}</strong></td></tr>
+  </tfoot>
+</table>
+</div>
+
+<div class="cart-actions">
+  <a href="{% url 'shop:product_list' %}" class="btn">← Continue shopping</a>
+  <a href="{% url 'shop:checkout' %}" class="btn btn-primary">Proceed to checkout →</a>
+</div>
+{% else %}
+<div class="empty-cart">
+  <p>🛒</p>
+  <h2>Your cart is empty</h2>
+  <p>Looks like you haven't added anything yet.</p>
+  <a href="{% url 'shop:product_list' %}" class="btn btn-primary">Browse products</a>
+</div>
+{% endif %}
+{% endblock %}

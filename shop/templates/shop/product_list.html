@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ active_category.name|default:"All Products" }} - ShopEase{% endblock %}
+
+{% block content %}
+{% if not query and not active_category %}
+<section class="hero">
+  <div class="hero-content">
+    <h1>Discover Quality Products</h1>
+    <p>Curated collections at fair prices. Free shipping on orders over $50.</p>
+    <a href="#all-products" class="btn btn-light">Shop now →</a>
+  </div>
+</section>
+
+{% if featured %}
+<section class="featured-section">
+  <h2>⭐ Featured Products</h2>
+  <div class="product-grid">
+    {% for p in featured %}{% include "shop/_product_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endif %}
+
+<div class="layout" id="all-products">
+  <aside class="sidebar">
+    <h3>Categories</h3>
+    <ul class="cat-list">
+      <li><a href="{% url 'shop:product_list' %}" class="{% if not active_category %}active{% endif %}">All</a></li>
+      {% for c in categories %}
+        <li><a href="{% url 'shop:product_list_by_category' c.slug %}" class="{% if active_category == c %}active{% endif %}">{{ c.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <section class="products">
+    <h2>
+      {% if query %}Search results for "{{ query }}"
+      {% else %}{{ active_category.name|default:"All Products" }}{% endif %}
+      <small>({{ products|length }} item{{ products|length|pluralize }})</small>
+    </h2>
+    <div class="product-grid">
+      {% for p in products %}{% include "shop/_product_card.html" %}
+      {% empty %}
+        <p class="empty-state">No products found. <a href="{% url 'shop:product_list' %}">Browse all</a></p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

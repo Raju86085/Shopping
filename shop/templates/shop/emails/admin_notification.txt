@@ -1,0 +1,14 @@
+New order received!
+
+Order #{{ order.id }}
+Customer: {{ order.customer_name }} <{{ order.email }}>
+Placed: {{ order.created_at|date:"F j, Y H:i" }}
+Total: ${{ order.total }}
+
+Items:
+{% for item in items %}- {{ item.product.name }} x {{ item.quantity }} = ${{ item.subtotal }}
+{% endfor %}
+Address:
+{{ order.address }}
+
+View in admin: /admin/shop/order/{{ order.id }}/change/
