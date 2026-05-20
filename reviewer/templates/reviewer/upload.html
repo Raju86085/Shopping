@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Code - AI Reviewer{% endblock %}
+
+{% block content %}
+<section class="reviewer-shell">
+  <div class="reviewer-header">
+    <div>
+      <p class="eyebrow">AI Code Reviewer</p>
+      <h1>Upload code for review</h1>
+      <p class="muted-text">Analyze quality, optimization, security, best practices, and common bug patterns.</p>
+    </div>
+    <a href="{% url 'reviewer:list' %}" class="btn">Review history</a>
+  </div>
+
+  <div class="reviewer-grid">
+    <form method="post" enctype="multipart/form-data" class="reviewer-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Analyze code</button>
+    </form>
+
+    <aside class="reviewer-panel">
+      <h3>Review includes</h3>
+      <ul>
+        <li>Code quality review</li>
+        <li>Optimization suggestions</li>
+        <li>Security warnings</li>
+        <li>Best practices</li>
+        <li>Bug detection</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+{% endblock %}

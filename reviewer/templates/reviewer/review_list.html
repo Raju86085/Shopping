@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Code Reviews - AI Reviewer{% endblock %}
+
+{% block content %}
+<section class="reviewer-shell">
+  <div class="reviewer-header">
+    <div>
+      <p class="eyebrow">AI Code Reviewer</p>
+      <h1>Review history</h1>
+    </div>
+    <a href="{% url 'reviewer:upload' %}" class="btn btn-primary">Upload code</a>
+  </div>
+
+  <div class="review-list">
+    {% for submission in submissions %}
+      <a href="{% url 'reviewer:detail' submission.pk %}" class="review-row">
+        <span>
+          <strong>{{ submission.title }}</strong>
+          <small>{{ submission.language|default:"Unknown language" }} · {{ submission.created_at|date:"M j, Y H:i" }}</small>
+        </span>
+        <b>{{ submission.review.summary_score }}/100</b>
+      </a>
+    {% empty %}
+      <div class="empty-state">
+        <p>No reviews yet.</p>
+        <a href="{% url 'reviewer:upload' %}" class="btn btn-primary">Upload your first file</a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

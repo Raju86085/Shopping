@@ -49,8 +49,15 @@ SECRET_KEY = 'django-insecure-w74y$st$_fr#-rivjp#mdp(a$2i=jl$bsg^i5!sw9nvkw!+zx$
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get(
+    "ALLOWED_HOSTS",
+    "127.0.0.1,localhost,.ngrok-free.app,.ngrok-free.dev,.ngrok.io,.onrender.com,.railway.app",
+).split(",")
 
+CSRF_TRUSTED_ORIGINS = os.environ.get(
+    "CSRF_TRUSTED_ORIGINS",
+    "https://*.ngrok-free.app,https://*.ngrok-free.dev,https://*.ngrok.io",
+).split(",")
 
 # Application definition
 
@@ -64,6 +71,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'notes',
     'shop',
+    'reviewer',
 ]
 
 MIDDLEWARE = [
@@ -170,4 +178,3 @@ DEFAULT_FROM_EMAIL = os.environ.get(
     f"ShopEase <{EMAIL_HOST_USER or 'noreply@shopease.local'}>",
 )
 ADMIN_ORDER_EMAIL = os.environ.get("ADMIN_ORDER_EMAIL", "admin@shopease.local")
-
