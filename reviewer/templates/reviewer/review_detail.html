@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Review - {{ submission.title }}{% endblock %}
+
+{% block content %}
+<section class="reviewer-shell">
+  <div class="reviewer-header">
+    <div>
+      <p class="eyebrow">Review report</p>
+      <h1>{{ submission.title }}</h1>
+      <p class="muted-text">{{ submission.language|default:"Unknown language" }} · {{ submission.created_at|date:"M j, Y H:i" }}</p>
+    </div>
+    <a href="{% url 'reviewer:upload' %}" class="btn btn-primary">New review</a>
+  </div>
+
+  <div class="score-band">
+    <span>Score</span>
+    <strong>{{ submission.review.summary_score }}/100</strong>
+  </div>
+
+  <div class="review-report">
+    <article>
+      <h3>Code quality</h3>
+      <p>{{ submission.review.quality_review|linebreaksbr }}</p>
+    </article>
+    <article>
+      <h3>Optimization</h3>
+      <p>{{ submission.review.optimization_suggestions|linebreaksbr }}</p>
+    </article>
+    <article>
+      <h3>Security</h3>
+      <p>{{ submission.review.security_warnings|linebreaksbr }}</p>
+    </article>
+    <article>
+      <h3>Best practices</h3>
+      <p>{{ submission.review.best_practices|linebreaksbr }}</p>
+    </article>
+    <article>
+      <h3>Bug detection</h3>
+      <p>{{ submission.review.bug_detection|linebreaksbr }}</p>
+    </article>
+  </div>
+</section>
+{% endblock %}
